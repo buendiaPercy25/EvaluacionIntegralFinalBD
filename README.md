@@ -13,11 +13,11 @@
 
 ## 👥 Integrantes
 
-1. **Percy Astocahuana Buendía** — *Rol / Participación:* [Completar participación en EF / base de datos, diagnóstico de riesgos y evidencias]
-2. **Nelson Amado Del Portal Neyra** — *Rol / Participación:* [Completar participación en EF / controles de acceso, seguridad y pruebas]
-3. **Luis Ángel Chávez Quispe** — *Rol / Participación:* [Completar participación en EF / estrategia de copias de seguridad y modo de recuperación]
-4. **Diego Fernando Martinez del Carpio** — *Rol / Participación:* [Completar participación en EF / simulación de contingencia, restauración y consultas de validación]
-5. **Gerson Alberto Pinto Leguia** — *Rol / Participación:* [Completar participación en EF / documentación, repositorio GitHub y video público en YouTube]
+1. **Percy Astocahuana Buendía** — *Rol / Participación:Creacion de la Base de Datos y el readme 
+2. **Nelson Amado Del Portal Neyra** — *Rol / Participación: 
+3. **Luis Ángel Chávez Quispe** — *Rol / Participación:
+4. **Diego Fernando Martinez del Carpio** — *Rol / Participación:
+5. **Gerson Alberto Pinto Leguia** — *Rol / Participación:
 
 ---
 
