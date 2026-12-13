@@ -45,6 +45,7 @@ Evidenciar el dominio integral del curso mediante una solución en **Microsoft S
 
 ## ⚙️ Desarrollo
 
+
 1. **Actividad 1 — Diagnóstico integral y riesgos organizacionales:** Se describe la base de datos `ComercialAndesDB` y los objetos previos pertinentes (tablas de clientes, productos y operaciones, además de objetos de apoyo como desencadenantes, vistas, índices o controles de acceso), se identifican los riesgos previstos en el sílabo (hardware/software, `DELETE`/`UPDATE` incorrectos, virus o desastres), se determina la información crítica a proteger y se explica cómo el modelo, las consultas, la automatización y los controles de acceso contribuyen a la solución integral.
 
 
@@ -57,7 +58,9 @@ Evidenciar el dominio integral del curso mediante una solución en **Microsoft S
 4. **Actividad 4 — Contingencia simulada, restauración y verificación:** Se simula de manera controlada un incidente compatible con el caso (por ejemplo, una modificación/eliminación errónea o afectación de la base), se ejecuta la restauración correspondiente y se comprueba la integridad y disponibilidad de los datos mediante consultas de validación, registrando el estado previo a la contingencia, la restauración y el resultado final.
 
 
-5. **Entrega, documentación y exposición:** Se organiza el repositorio en GitHub con el archivo `README.md` completo en la raíz (sin contraseñas, credenciales ni datos sensibles), se incluye el enlace al video público de YouTube y se expone con participación de todos los integrantes identificables y cámaras encendidas.
+5. Creación Base de Datos : <img width="1481" height="835" alt="image" src="https://github.com/user-attachments/assets/9a56a5b0-8f23-49a7-90d6-5985bafed8da" /><br>
+
+<img width="1446" height="797" alt="image" src="https://github.com/user-attachments/assets/08e5fed9-adb3-4a7b-9d37-0746f6fd3254" />
 
 
 
