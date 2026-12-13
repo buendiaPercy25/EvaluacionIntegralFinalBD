@@ -58,10 +58,7 @@ Evidenciar el dominio integral del curso mediante una solución en **Microsoft S
 4. **Actividad 4 — Contingencia simulada, restauración y verificación:** Se simula de manera controlada un incidente compatible con el caso (por ejemplo, una modificación/eliminación errónea o afectación de la base), se ejecuta la restauración correspondiente y se comprueba la integridad y disponibilidad de los datos mediante consultas de validación, registrando el estado previo a la contingencia, la restauración y el resultado final.
 
 
-5. Creación Base de Datos : <img width="1481" height="835" alt="image" src="https://github.com/user-attachments/assets/9a56a5b0-8f23-49a7-90d6-5985bafed8da" /><br>
-
-<img width="1446" height="797" alt="image" src="https://github.com/user-attachments/assets/08e5fed9-adb3-4a7b-9d37-0746f6fd3254" />
-
+5. Creación Base de Datos :Para una facilidad de diagnostico que nos va pedir en los siguientes actividades.
 
 
 ---
@@ -122,11 +119,11 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 > 
 
 ### 1. Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
+<img width="1481" height="835" alt="image" src="https://github.com/user-attachments/assets/9a56a5b0-8f23-49a7-90d6-5985bafed8da" /><br>
 
-* [Insertar captura/diagrama de la base de datos `ComercialAndesDB`, tablas y objetos previos utilizados]
+<img width="1446" height="797" alt="image" src="https://github.com/user-attachments/assets/08e5fed9-adb3-4a7b-9d37-0746f6fd3254" />
 
 
-* [Insertar tabla o resumen de riesgos identificados: hardware/software, `DELETE`/`UPDATE` incorrectos, virus o desastres, y cómo contribuyen modelo, consultas, automatización y controles de acceso]
 
 
 
