@@ -1,4 +1,4 @@
-# EF - Programación Avanzada de Base de Datos
+# EI - Programación Avanzada de Base de Datos
 
 ## 📌 Nombre del proyecto o evaluación
 
