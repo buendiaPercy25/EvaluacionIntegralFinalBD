@@ -140,6 +140,7 @@ El análisis detallado se encuentra en [`01_diagnostico_riesgos.md`](./01_diagno
 | **Virus o ransomware** | Cifrado o alteración de datos y respaldos locales. | Aislamiento de copias `.bak` en ubicación externa y mínimo privilegio de usuarios SQL. |
 | **Desastres físicos** | Pérdida total del servidor en sitio. | Copia externa del respaldo semanal `FULL` para continuidad operativa en otro equipo. |
 
+<img width="1610" height="879" alt="image" src="https://github.com/user-attachments/assets/15141fec-9c31-4ff3-8453-5c8c02fc0889" />
 
 ### 2. Estrategia e implementación de copias de seguridad (Actividad 2)
 
