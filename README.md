@@ -16,7 +16,7 @@
 1. **Percy Astocahuana Buendía** — *Rol / Participación:Creacion de la Base de Datos y el readme 
 2. **Nelson Amado Del Portal Neyra** — *Rol / Participación: 
 3. **Luis Ángel Chávez Quispe** — *Rol / Participación:
-4. **Diego Fernando Martinez del Carpio** — *Rol / Participación:
+4. **Diego Fernando Martinez del Carpio** — *Rol / Participación: Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS.
 5. **Gerson Alberto Pinto Leguia** — *Rol / Participación:
 
 ---
@@ -49,7 +49,7 @@ Evidenciar el dominio integral del curso mediante una solución en **Microsoft S
 1. **Actividad 1 — Diagnóstico integral y riesgos organizacionales:** Se describe la base de datos `ComercialAndesDB` y los objetos previos pertinentes (tablas de clientes, productos y operaciones, además de objetos de apoyo como desencadenantes, vistas, índices o controles de acceso), se identifican los riesgos previstos en el sílabo (hardware/software, `DELETE`/`UPDATE` incorrectos, virus o desastres), se determina la información crítica a proteger y se explica cómo el modelo, las consultas, la automatización y los controles de acceso contribuyen a la solución integral.
 
 
-2. **Actividad 2 — Diseño de la estrategia de copias de seguridad:** Se define qué se respalda, qué tipos de respaldo se emplean, cuándo se ejecutan y por qué responden a los riesgos identificados, implementando el procedimiento mediante asistentes o métodos alternativos del curso y documentando las evidencias correspondientes.
+2. **Actividad 2 — Diseño de la estrategia de copias de seguridad:** Se definió una estrategia sobre `ComercialAndinaDB` combinando respaldos **Completo (`FULL`)** semanal, **Diferencial (`DIFFERENTIAL`)** diario y **Solo Copia (`COPY_ONLY`)** preventivo, compatible con cualquiera de los tres modos de recuperación (`SIMPLE`, `BULK_LOGGED` y `FULL`). El script utiliza la carpeta de respaldos por defecto de la instancia para asegurar portabilidad, incluye una inserción de prueba en `AuditoriaOperaciones` para evidenciar la captura diferencial y valida cada archivo `.bak` mediante `CHECKSUM` y `RESTORE VERIFYONLY`.
 
 
 3. **Actividad 3 — Selección del modo de recuperación:** Se comparan los modos de recuperación completa, de registro masivo y sencilla del sílabo, se justifica la elección del modo adecuado para el caso, se argumentan sus implicancias prácticas y se documenta la configuración o verificación del modo elegido.
@@ -73,7 +73,7 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 * **Actividad 1 — Diagnóstico y mapa de componentes (`01_diagnostico_riesgos.md` / `.sql`):** Análisis de riesgos operativos, clasificación de datos críticos y articulación de los componentes SQL Server utilizados.
 
 
-* **Actividad 2 — Estrategia e implementación de respaldos (`02_estrategia_backups.sql` / evidencias):** Definición de periodicidad y tipos de respaldo, ejecución mediante asistente o script T-SQL del sílabo y comprobación de archivos de respaldo.
+- **Actividad 2 — Estrategia e implementación de respaldos (`02_estrategia_backups.sql` / evidencias):** Script T-SQL portable que consulta la ruta por defecto del servidor (`SERVERPROPERTY('InstanceDefaultBackupPath')`), ejecuta respaldos `FULL`, `DIFFERENTIAL` y `COPY_ONLY` con `CHECKSUM`, valida la integridad de los archivos mediante `RESTORE VERIFYONLY` y documenta el historial en `msdb`.
 
 
 * **Actividad 3 — Modo de recuperación (`03_modo_recuperacion.sql` / cuadro comparativo):** Comparativa entre recuperación completa, de registro masivo y sencilla, justificación técnica y evidencia de configuración/verificación en la base de datos.
@@ -100,7 +100,7 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 5. Configurar el modo de recuperación de la **Actividad 3** y verificar su estado en SQL Server.
 
 
-6. Ejecutar la estrategia de copias de seguridad de la **Actividad 2** (mediante asistente o script) y verificar la generación de los respaldos.
+6. Ejecutar `02_estrategia_backups.sql` (**Actividad 2**) sin necesidad de crear carpetas manuales —los archivos `.bak` se generan en la ruta por defecto de la instancia— y revisar tanto los mensajes de `RESTORE VERIFYONLY` como la consulta final sobre `msdb`.
 
 
 7. Ejecutar el escenario de **Actividad 4**: registrar el estado inicial con consultas de validación, simular el incidente controlado, restaurar la base de datos y ejecutar nuevamente las consultas de validación para confirmar la recuperación.
@@ -125,7 +125,47 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 
 ### 2. Estrategia e implementación de copias de seguridad (Actividad 2)
 
-* [Insertar captura/script del respaldo realizado mediante asistente o método alternativo del curso y evidencia de los archivos de copia de seguridad]
+**Alcance del respaldo:** Base de datos completa `ComercialAndinaDB`, protegiendo las tablas maestras (`Clientes`, `Categorias`, `Productos`) y las tablas transaccionales y de auditoría (`Operaciones`, `DetalleOperaciones`, `AuditoriaOperaciones`).
+
+#### Planificación de copias de seguridad
+
+Tipo de copia, Frecuencia, Retención sugerida y Propósito técnico
+
+ **Completa (`FULL`)** : Semanal (domingos, 02:00 a. m.) durante 4 semanas
+ Captura toda la base de datos y sirve como punto base para restauraciones y diferenciales. 
+ 
+ **Diferencial (`DIFFERENTIAL`)** : Diaria (lunes a sábado, 11:00 p. m.) durante 7 días
+ Guarda solo las páginas modificadas desde el último `FULL`, reduciendo tiempo y espacio en disco.
+ 
+ **Solo Copia (`COPY_ONLY`)** : A demanda (antes de mantenimientos o cargas masivas) durante 15 días
+ Genera un respaldo independiente sin alterar ni reiniciar la cadena diferencial. 
+
+#### Relación con los riesgos identificados
+
+| Riesgo identificado | Cómo responde la estrategia |
+| :--- | :--- |
+| **Fallos de hardware o software** | La copia `FULL` más la última `DIFFERENTIAL` permiten recuperar la base en otro equipo con pérdida acotada al último cierre diario. |
+| **`DELETE` o `UPDATE` incorrectos** | El respaldo `COPY_ONLY` previo a cambios masivos y las copias diferenciales permiten regresar a un estado íntegro anterior al error. |
+| **Virus o ransomware** | Almacenar y replicar los archivos `.bak` en una ubicación separada o desconectada evita el cifrado simultáneo de datos y respaldos. |
+| **Desastres físicos** | Mantener una copia externa del respaldo semanal `FULL` asegura la continuidad operativa si el servidor principal queda inutilizable. |
+
+#### Detalles técnicos implementados en `02_estrategia_backups.sql`
+
+- **Portabilidad:** Se usa solo el nombre del archivo `.bak` (sin ruta fija en `C:\`), consultando previamente la ubicación con `SERVERPROPERTY('InstanceDefaultBackupPath')` para evitar errores de permisos al revisar en otro equipo.
+- **Integridad comprobada:** Se aplica `CHECKSUM` al generar cada respaldo y `RESTORE VERIFYONLY WITH CHECKSUM` para confirmar que los tres archivos son legibles y válidos.
+- **Compatibilidad:** La combinación `FULL` + `DIFFERENTIAL` + `COPY_ONLY` funciona en los modos de recuperación `SIMPLE`, `BULK_LOGGED` y `FULL`, integrándose sin conflictos con la decisión de la **Actividad 3**.
+
+#### Capturas de evidencia
+
+1. **Ejecución y verificación en SSMS (pestaña *Mensajes*):**
+   *(Pegar aquí la captura del progreso al 100% y los mensajes de `RESTORE VERIFYONLY` confirmando que los 3 respaldos son válidos)*
+
+2. **Ruta por defecto e historial en `msdb` (pestaña *Resultados*):**
+   *(Pegar aquí la captura con las 3 filas limpias: `FULL`, `DIFFERENTIAL` y `FULL (COPY_ONLY)`, ensanchando `RutaArchivo` para que se lea completa)*
+
+3. **Archivos `.bak` generados en disco (Explorador de Windows):**
+   *(Pegar aquí la captura de la carpeta `Backup` de tu SQL Server mostrando `ComercialAndinaDB_FULL.bak`, `ComercialAndinaDB_DIFF.bak` y `ComercialAndinaDB_COPYONLY.bak`)*
+
 
 
 
