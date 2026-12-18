@@ -17,7 +17,7 @@
 2. **Nelson Amado Del Portal Neyra** — *Rol / Participación: 
 3. **Luis Ángel Chávez Quispe** — *Rol / Participación:
 4. **Diego Fernando Martinez del Carpio** — *Rol / Participación: Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS.
-5. **Gerson Alberto Pinto Leguia** — *Rol / Participación:
+5. **Gerson Alberto Pinto Leguia** — *Rol / Participación: Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
 
 ---
 
