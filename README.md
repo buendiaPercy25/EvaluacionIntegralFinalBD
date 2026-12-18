@@ -119,8 +119,26 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 > 
 
 ### 1. Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
+El análisis detallado se encuentra en [`01_diagnostico_riesgos.md`](./01_diagnostico_riesgos.md) y su verificación en [`01_diagnostico_objetos.sql`](./01_diagnostico_objetos.sql).
 
+**Alcance del diagnóstico:** Base de datos `ComercialAndinaDB` con 6 tablas base (`Clientes`, `Categorias`, `Productos`, `Operaciones`, `DetalleOperaciones` y `AuditoriaOperaciones`).
 
+#### Información crítica a proteger
+
+| Nivel de criticidad | Tablas involucradas | Justificación |
+| :--- | :--- | :--- |
+| **Alta (Crítica)** | `Operaciones`, `DetalleOperaciones` | Resguardan la facturación (`F001-*`, `B001-*`), montos (`Subtotal`, `IGV`, `Total`) y el histórico de ventas. |
+| **Alta (Maestra)** | `Clientes`, `Productos` | Son la base operativa para emitir ventas y controlar inventario (`StockActual` y `StockMinimo`). |
+| **Media (Control)** | `Categorias`, `AuditoriaOperaciones` | Sostienen la clasificación del catálogo y la trazabilidad de cambios (`UsuarioSQL`, `FechaEvento`). |
+
+#### Riesgos identificados y componentes SQL Server articulados
+
+| Riesgo identificado (Sesión 14) | Impacto principal | Componentes SQL Server que mitigan el riesgo |
+| :--- | :--- | :--- |
+| **Fallos de hardware o software** | Corrupción de archivos o interrupción total del servicio. | Estrategia de backups `FULL` + `DIFFERENTIAL` con `CHECKSUM` y restauración verificable. |
+| **`DELETE` o `UPDATE` incorrectos** | Pérdida de detalles de factura o inconsistencia de stock/montos. | Restricciones `FK`, `CHECK`, `UNIQUE`, columna calculada `ImporteLinea`, controles de acceso y respaldo `COPY_ONLY`. |
+| **Virus o ransomware** | Cifrado o alteración de datos y respaldos locales. | Aislamiento de copias `.bak` en ubicación externa y mínimo privilegio de usuarios SQL. |
+| **Desastres físicos** | Pérdida total del servidor en sitio. | Copia externa del respaldo semanal `FULL` para continuidad operativa en otro equipo. |
 
 
 ### 2. Estrategia e implementación de copias de seguridad (Actividad 2)
