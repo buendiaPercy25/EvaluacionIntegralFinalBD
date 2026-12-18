@@ -129,16 +129,11 @@ La solución organiza los scripts, documentación y evidencias correspondientes 
 
 #### Planificación de copias de seguridad
 
-Tipo de copia, Frecuencia, Retención sugerida y Propósito técnico
-
- **Completa (`FULL`)** : Semanal (domingos, 02:00 a. m.) durante 4 semanas
- Captura toda la base de datos y sirve como punto base para restauraciones y diferenciales. 
- 
- **Diferencial (`DIFFERENTIAL`)** : Diaria (lunes a sábado, 11:00 p. m.) durante 7 días
- Guarda solo las páginas modificadas desde el último `FULL`, reduciendo tiempo y espacio en disco.
- 
- **Solo Copia (`COPY_ONLY`)** : A demanda (antes de mantenimientos o cargas masivas) durante 15 días
- Genera un respaldo independiente sin alterar ni reiniciar la cadena diferencial. 
+| Tipo de copia | Frecuencia / Cuándo se ejecuta | Retención sugerida | Propósito técnico |
+| :--- | :--- | :--- | :--- |
+| **Completa (`FULL`)** | Semanal (domingos, 02:00 a. m.) | 4 semanas | Captura toda la base de datos y sirve como punto base para restauraciones y diferenciales. |
+| **Diferencial (`DIFFERENTIAL`)** | Diaria (lunes a sábado, 11:00 p. m.) | 7 días | Guarda solo las páginas modificadas desde el último `FULL`, reduciendo tiempo y espacio en disco. |
+| **Solo Copia (`COPY_ONLY`)** | A demanda (antes de mantenimientos o cargas masivas) | 15 días | Genera un respaldo independiente sin alterar ni reiniciar la cadena diferencial. |
 
 #### Relación con los riesgos identificados
 
@@ -165,6 +160,7 @@ Tipo de copia, Frecuencia, Retención sugerida y Propósito técnico
 
 3. **Archivos `.bak` generados en disco (Explorador de Windows):**
    *(Pegar aquí la captura de la carpeta `Backup` de tu SQL Server mostrando `ComercialAndinaDB_FULL.bak`, `ComercialAndinaDB_DIFF.bak` y `ComercialAndinaDB_COPYONLY.bak`)*
+
 
 
 
