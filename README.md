@@ -221,5 +221,4 @@ El análisis detallado se encuentra en [`01_diagnostico_riesgos.md`](./01_diagno
 
 ## 🎥 Video de exposición
 
-Video público de YouTube: https://drive.google.com/file/d/1sqJycDlLdqaTchmQhMs_H-rytU4ZriQH/view?usp=sharing
-
+Video público de YouTube: https://www.youtube.com/watch?v=Fv5fI8JZHUE
