@@ -14,8 +14,8 @@
 ## 👥 Integrantes
 
 1. **Percy Astocahuana Buendía** — *Rol / Participación:Creacion de la Base de Datos y el readme 
-2. **Nelson Amado Del Portal Neyra** — Actividad 4- Expocicion de la actividad 3
-3. **Luis Ángel Chávez Quispe** — Actividad 3- presentación de la actividad 3:
+2. **Nelson Amado Del Portal Neyra** — Actividad 4- Contingencia simulada, restauración y verificación y Exposición de la actividad 4
+3. **Luis Ángel Chávez Quispe** — Actividad 3- Selección del modo de recuperación y presentación de la actividad 3:
 4. **Diego Fernando Martinez del Carpio** — *Rol / Participación: Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS.
 5. **Gerson Alberto Pinto Leguia** — *Rol / Participación: Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
 
