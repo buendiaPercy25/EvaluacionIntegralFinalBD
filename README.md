@@ -13,11 +13,11 @@
 
 ## 👥 Integrantes
 
-1. **Percy Astocahuana Buendía** — *Rol / Participación:Creacion de la Base de Datos y el readme 
-2. **Nelson Amado Del Portal Neyra** — Actividad 4- Contingencia simulada, restauración y verificación y Exposición de la actividad 4
-3. **Luis Ángel Chávez Quispe** — Actividad 3- Selección del modo de recuperación y presentación de la actividad 3:
-4. **Diego Fernando Martinez del Carpio** — *Rol / Participación: Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS.
-5. **Gerson Alberto Pinto Leguia** — *Rol / Participación: Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
+1. **Percy Astocahuana Buendía** 
+2. **Nelson Amado Del Portal Neyra**
+3. **Luis Ángel Chávez Quispe**
+4. **Diego Fernando Martinez del Carpio**
+5. **Gerson Alberto Pinto Leguia**
 
 ---
 ### Matriz de participación
@@ -26,9 +26,9 @@
 | :--- | :--- | :--- |
 | **Percy Astocahuana Buendía** | Base de Datos y README | Creación de la base de datos y el `README.md`. |
 | **Nelson Amado Del Portal Neyra** | Actividad 4 / Exposición | Desarrollo de la Actividad 4 y exposición de la Actividad 3. |
-| **Luis Ángel Chávez Quispe** | Actividad 3 | Desarrollo y presentación de la Actividad 3. |
-| **Diego Fernando Martinez del Carpio** | Actividad 2 | Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS. |
-| **Gerson Alberto Pinto Leguia** | Actividad 1 | Diagnóstico integral, riesgos y mapa de componentes (Actividad 1). |
+| **Luis Ángel Chávez Quispe** | Actividad 3 / Exposición| Desarrollo y presentación de la Actividad 3. |
+| **Diego Fernando Martinez del Carpio** | Actividad 2/ Exposición | Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS. |
+| **Gerson Alberto Pinto Leguia** | Actividad 1 / Exposición | Diagnóstico integral, riesgos y mapa de componentes (Actividad 1). |
 
 
 ## 📝 Descripción
