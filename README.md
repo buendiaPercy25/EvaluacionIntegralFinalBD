@@ -20,6 +20,16 @@
 5. **Gerson Alberto Pinto Leguia** — *Rol / Participación: Diagnóstico integral, riesgos y mapa de componentes (Actividad 1)
 
 ---
+### Matriz de participación
+
+| Integrante | Rol / Actividad | Descripción de la participación |
+| :--- | :--- | :--- |
+| **Percy Astocahuana Buendía** | Base de Datos y README | Creación de la base de datos y el `README.md`. |
+| **Nelson Amado Del Portal Neyra** | Actividad 4 / Exposición | Desarrollo de la Actividad 4 y exposición de la Actividad 3. |
+| **Luis Ángel Chávez Quispe** | Actividad 3 | Desarrollo y presentación de la Actividad 3. |
+| **Diego Fernando Martinez del Carpio** | Actividad 2 | Diseño e implementación de la estrategia de copias de seguridad (Actividad 2), elaboración del script `02_estrategia_backups.sql`, verificación de integridad de los respaldos y documentación de evidencias en SSMS. |
+| **Gerson Alberto Pinto Leguia** | Actividad 1 | Diagnóstico integral, riesgos y mapa de componentes (Actividad 1). |
+
 
 ## 📝 Descripción
 
